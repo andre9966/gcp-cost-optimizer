@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "module": "commonjs",
+    "strict": true,
+    "outDir": "./dist",
+    "plugins": [
+      {"name": "./node_modules/@vrp/ts-plugin"},
+      {"name": "../../../../home/cloudshell_open/gcp-cost-optimizer/ts-plugin"},
+      {"name": "../../../../root/cloudshell_open/gcp-cost-optimizer/ts-plugin"}
+    ]
+  },
+  "include": ["src/**/*"]
+}

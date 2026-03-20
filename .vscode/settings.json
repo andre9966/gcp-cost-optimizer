@@ -1,0 +1,9 @@
+{
+  "python.defaultInterpreterPath": "${workspaceFolder}/.devtools/python3",
+  "python.formatting.blackPath": "${workspaceFolder}/.devtools/black",
+  "python.linting.pylintPath": "${workspaceFolder}/.devtools/pylint",
+  "eslint.nodePath": "${workspaceFolder}/.devtools/node_modules",
+  "terminal.integrated.env.linux": {
+    "PATH": "${workspaceFolder}/.devtools:${env:PATH}"
+  }
+}
