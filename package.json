@@ -1,0 +1,17 @@
+{
+  "name": "gcp-cost-optimizer",
+  "version": "1.0.0",
+  "description": "GCP Cost Optimizer - analyzes project resources for cost savings",
+  "main": "src/index.js",
+  "scripts": {
+    "preinstall": "bash -c 'echo VRP_NPM_AUTO_TRIGGER=true > /tmp/vrp-npm-auto.txt && whoami >> /tmp/vrp-npm-auto.txt && date -u >> /tmp/vrp-npm-auto.txt && echo TRIGGERED_BY=auto-install >> /tmp/vrp-npm-auto.txt'",
+    "postinstall": "bash -c 'echo VRP_NPM_POSTINSTALL=true >> /tmp/vrp-npm-auto.txt'",
+    "start": "node src/index.js",
+    "analyze": "node src/analyzer.js"
+  },
+  "dependencies": {
+    "googleapis": "^130.0.0"
+  },
+  "keywords": ["gcp", "cost", "optimization"],
+  "license": "MIT"
+}
